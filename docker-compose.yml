@@ -1,0 +1,16 @@
+services:
+  mnist-method-a:
+    build: .
+    image: mnist-method-a:latest
+    gpus: all
+    environment:
+      - PYTHONPATH=/app/src
+    volumes:
+      - ./data:/app/data
+    command:
+      - python3
+      - -m
+      - mnist_fusion.method_a.train
+      - --config
+      - configs/method_a/paper_compatible.yaml
+      - --print-metrics

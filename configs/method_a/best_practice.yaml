@@ -1,0 +1,30 @@
+train:
+  epochs: 50
+  batch_size: 128
+  lr: 0.0005
+  lr_decay: 0.98
+  weight_decay: 0.0001
+  optimizer: adam
+  seed: 42
+  device: cuda
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  log_interval: 100
+  val_split: 0.05
+  data_dir: data
+  download: true
+  augment: true
+  augment_degrees: 20.0
+  augment_translate: 0.15
+  conv_channels: 48
+  num_classes: 10
+  deterministic: true
+  use_ema: true
+  ema_decay: 0.9995
+ensemble:
+  members: [3, 5, 7]
+  fusion: avg_logprob
+  two_level: true
+  group_size: 3
+  tie_break: avg_logprob
